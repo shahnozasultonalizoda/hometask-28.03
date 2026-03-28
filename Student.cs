@@ -1,80 +1,47 @@
-using System.Xml.Linq;
-
-namespace Hometask1;
+namespace Task1;
 
 public class Student : Person
 {
-    private int numCourses = 0;
-    private string[] courses = new string[10];
-    private int[] grades = new int[10];
+    private int _numCourses = 0;
+    private List<string> _courses = new List<string>();
+    private List<int> _grades = new List<int>();
 
-    //ili
-    // List<string> courses = new List<string>();
-    // List<int> grades = new List<int>();
-
-    public Student(string name, string address) : base(name, address)
+    public Student(string Name, string Address, int NumCourses) : base(Name, Address)
     {
+        _numCourses = NumCourses;
     }
 
 
-
-    // public void AddCourseGrade(string course , int grade)
-    // {
-    //     courses.Add(course);
-    //     grades.Add(grade);
-    // }
-
-
-    //ili
-
-    public void AddCourseGrade(string course, int grade)
+    public void AddCourseGrade(string Course, int Grade)
     {
-        if (numCourses < courses.Length)
-        {
-            courses[numCourses] = course;
-            grades[numCourses] = grade;
-            numCourses++;
-        }
-        else
-        {
-            Console.WriteLine("Массив заполнен!");
-        }
+        _courses.Add(Course);
+        _grades.Add(Grade);
     }
 
     public void PrintGrades()
     {
-        for (int i = 0; i < numCourses; i++)
+
+        foreach (var item in _grades)
         {
-            System.Console.WriteLine($"Course : {courses[i]}  , Grade : {grades[i]}");
+            Console.WriteLine(item);
         }
     }
 
-    public double GetAverageGrade()
+    public double GetAverage()
     {
-        if (numCourses == 0)
+
+        double sum = 0;
+        foreach (var item in _grades)
         {
-            return 0;
+            sum += item;
         }
-        int sum = 0;
-        for(int i=0; i< numCourses; i++)
-        {
-            sum+=grades[i];
-        }
-        return sum/numCourses;
+
+        double average = (double)sum / _grades.Count();
+        return average;
     }
 
-    //ili
-
-    // public double GetAverageGrade()
-    // {
-    //    return grades.Average();
-    // }
-
-public override string ToString()
+    public override string ToString()
     {
-        return $"Student :  {base.ToString()}";
+        return GetName();
     }
-
-
-
 }

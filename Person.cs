@@ -1,34 +1,32 @@
-namespace Hometask1;
+namespace Task1;
+
 public class Person
 {
-    private string Name ;
-    private string Address ;
-    public Person(string name , string address)
-    {
-        Name = name;
-        Address = address;
-    }
+    private string _name;
+    private string _address;
 
-    public void SetAddress(string address)
+    public Person(string Name, string Address)
     {
-        Address = address;
+        _name = Name;
+        _address = Address;
     }
 
     public string GetName()
     {
-        return Name;
+        return _name;
     }
-
-    public string GetAdress()
+    public string GetAddress()
     {
-        return Address;
+        return _address;
     }
 
-    public string ToString()
+    public void SetAddress(string address)
     {
-        return $"{Name} {Address}";
+        _address = address;
     }
 
-
+    public override string ToString()
+    {
+        return $"{_name} {_address} ";
+    }
 }
-

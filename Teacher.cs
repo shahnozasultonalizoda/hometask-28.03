@@ -1,47 +1,37 @@
-namespace Hometask1;
+namespace Task1;
 
 public class Teacher : Person
 {
-    private int numCourses = 0;
-    private string[] courses = new string[10];
+    private int _numCourses = 0;
+    private List<string> _courses = new List<string>();
 
-    public Teacher(string name, string address) : base(name, address)
+    public Teacher(string Name, string Address, int NumCourses) : base(Name, Address)
     {
+        _numCourses = NumCourses;
     }
 
-    public bool AddCourseGrade(string course)
+
+    public bool AddCourse(string course)
     {
-        for (int i = 0; i < numCourses; i++)
+        if (_courses.Contains(course))
         {
-            if (courses[i] == course)
-                return false;
+            return false;
         }
-        if (numCourses < courses.Length)
+        _courses.Add(course);
+        return true;
+    }
+    public bool RemoveCourse(string course)
+    {
+        if (_courses.Contains(course))
         {
-            courses[numCourses] = course;
-            numCourses++;
+            _courses.Remove(course);
             return true;
         }
+        return false;
     }
 
-    //ili
-    // public bool AddCourse(string course)
-    // {
-    //     if (courses.Contains(course))
-    //         return false;
-
-    //     courses.Add(course);
-    //     return true;
-    // }
-
-    public  bool RemoveCourse(string course)
+    public override string ToString()
     {
-        for(int i=0; i<numCourses; i++)
-        {
-            if(courses[i] == course)
-            course.Remove();
-        }
+        return GetName();
     }
-
-
 }
